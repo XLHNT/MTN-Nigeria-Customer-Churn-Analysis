@@ -7,7 +7,7 @@
 
 **Table Name:** `MTN Nigeria Customer Churn$`  
 **Database:** `MTN Nigeria Customer Churn`  
-**Total Records:** 970+ customer records  
+**Total Records:** 974 purchase rows from 496 unique customers (synthetic practice data)  
 **Purpose:** Comprehensive customer profile and churn analysis  
 **Last Updated:** November 2025
 
@@ -253,7 +253,7 @@
 - **Business Context:** 
   - Critical threshold appears at 3.5/5.0
   - Scores below 3.5 show exponential churn increase
-  - 75-80% of churned customers had satisfaction ≤3.0
+  - 58.5% of churned rows had satisfaction ≤3, vs 62.3% of non-churned rows (satisfaction does not separate churners)
   - Strongest single predictor of churn
 
 ---

@@ -1,0 +1,64 @@
+
+## Grain check: rows vs customers
+purchase_rows | unique_customers | customers_with_mixed_status | first_purchase | last_purchase
+974 | 496 | 0 | 2025-01-25 | 2025-03-25
+
+## Headline
+customers | churned | churn_rate_pct | revenue_from_churned_m_naira | pct_revenue_from_churned
+496 | 146 | 29.4 | 58.0 | 29.1
+
+## Churn reasons (churned customers)
+reason | customers | pct
+Better Offers from Competitors | 29 | 19.9
+High Call Tarriffs | 26 | 17.8
+Poor Network | 20 | 13.7
+Costly Data Plans | 20 | 13.7
+Fast Data Consumption | 18 | 12.3
+Poor Customer Service | 18 | 12.3
+Relocation | 15 | 10.3
+
+## Reasons grouped
+theme | customers | pct
+Price / competition | 75 | 51.4
+Service quality | 38 | 26.0
+Other (usage, relocation) | 33 | 22.6
+
+## Satisfaction vs churn
+satisfaction | customers | churn_rate_pct
+1.0 | 98 | 26.5
+2.0 | 96 | 31.3
+3.0 | 107 | 25.2
+4.0 | 109 | 29.4
+5.0 | 86 | 36.0
+
+## Tenure vs churn
+tenure | customers | churn_rate_pct
+1: 0-6 mo | 42 | 23.8
+2: 7-12 mo | 51 | 33.3
+3: 13-36 mo | 198 | 28.3
+4: 37+ mo | 205 | 30.7
+
+## Age vs churn
+age_band | customers | churn_rate_pct
+1: <25 | 53 | 32.1
+2: 25-39 | 133 | 33.1
+3: 40-54 | 117 | 26.5
+4: 55+ | 193 | 28.0
+
+## States with highest churn (min 15 customers)
+state | customers | churn_rate_pct
+Imo | 16 | 56.3
+Benue | 16 | 43.8
+Yobe | 17 | 41.2
+Anambra | 15 | 40.0
+Edo | 16 | 37.5
+
+## Plans by revenue lost to churn
+subscription_plan | customers | churn_rate_pct | churned_revenue_m_naira
+1.5TB Yearly Broadband Plan | 25 | 28.0 | 15.3
+165GB Monthly Plan | 73 | 28.8 | 7.6
+300GB FUP Monthly Unlimited | 72 | 30.6 | 6.9
+450GB 3-Month Broadband Plan | 25 | 24.0 | 4.4
+200GB Monthly Broadband Plan | 31 | 45.2 | 4.1
+
+self-check passed
