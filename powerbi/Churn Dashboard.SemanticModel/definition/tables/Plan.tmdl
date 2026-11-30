@@ -1,0 +1,32 @@
+table Plan
+
+	column Plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Plan
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column 'Churn %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Churn %
+
+	column 'Churned revenue (₦M)'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Churned revenue (₦M)
+
+	partition Plan = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Plan" = Text.Type, #"Customers" = Int64.Type, #"Churn %" = Number.Type, #"Churned revenue (₦M)" = Number.Type], {{"1.5TB Yearly Broadband Plan", 25, 28.0, 15.3}, {"165GB Monthly Plan", 73, 28.8, 7.6}, {"300GB FUP Monthly Unlimited", 72, 30.6, 6.9}, {"450GB 3-Month Broadband Plan", 25, 24.0, 4.4}, {"200GB Monthly Broadband Plan", 31, 45.2, 4.1}})
+				in
+					Source

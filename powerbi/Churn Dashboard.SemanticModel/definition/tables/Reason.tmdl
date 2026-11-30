@@ -1,0 +1,29 @@
+table Reason
+
+	measure 'Share of churned customers' = SUM(Reason[Pct]) / 100
+		formatString: 0.0%
+
+	column Reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Reason
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column Pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Pct
+
+	partition Reason = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Reason" = Text.Type, #"Customers" = Int64.Type, #"Pct" = Number.Type], {{"Price / competition", 75, 51.4}, {"Service quality", 38, 26.0}, {"Other (usage, relocation)", 33, 22.6}})
+				in
+					Source

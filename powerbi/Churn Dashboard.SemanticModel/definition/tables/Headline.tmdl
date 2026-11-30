@@ -1,0 +1,54 @@
+table Headline
+
+	measure Customers = SUM(Headline[Customer count])
+		formatString: #,0
+
+	measure Churned = SUM(Headline[Churned count])
+		formatString: #,0
+
+	measure 'Churn rate' = SUM(Headline[Churn pct]) / 100
+		formatString: 0.0%
+
+	measure 'Revenue lost to churn (₦M)' = SUM(Headline[Lost M])
+		formatString: ₦0.0
+
+	measure 'Share of revenue lost' = SUM(Headline[Lost share pct]) / 100
+		formatString: 0.0%
+
+	column 'Customer count'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customer count
+
+	column 'Churned count'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Churned count
+
+	column 'Churn pct'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Churn pct
+
+	column 'Lost M'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Lost M
+
+	column 'Lost share pct'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Lost share pct
+
+	partition Headline = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Customer count" = Int64.Type, #"Churned count" = Int64.Type, #"Churn pct" = Number.Type, #"Lost M" = Number.Type, #"Lost share pct" = Number.Type], {{496, 146, 29.4, 58.0, 29.1}})
+				in
+					Source

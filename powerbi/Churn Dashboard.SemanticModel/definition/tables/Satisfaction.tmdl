@@ -1,0 +1,29 @@
+table Satisfaction
+
+	measure 'Churn rate by rating' = SUM(Satisfaction[Rate pct]) / 100
+		formatString: 0.0%
+
+	column Rating
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rating
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column 'Rate pct'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Rate pct
+
+	partition Satisfaction = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Rating" = Text.Type, #"Customers" = Int64.Type, #"Rate pct" = Number.Type], {{"1 star", 98, 26.5}, {"2 star", 96, 31.3}, {"3 star", 107, 25.2}, {"4 star", 109, 29.4}, {"5 star", 86, 36.0}})
+				in
+					Source

@@ -1,0 +1,37 @@
+table Tenure
+
+	measure 'Churn rate by tenure' = SUM(Tenure[Rate pct]) / 100
+		formatString: 0.0%
+
+	column Order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Order
+		isHidden
+
+	column Tenure
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tenure
+		sortByColumn: Order
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column 'Rate pct'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Rate pct
+
+	partition Tenure = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Order" = Int64.Type, #"Tenure" = Text.Type, #"Customers" = Int64.Type, #"Rate pct" = Number.Type], {{1, "0-6 months", 42, 23.8}, {2, "7-12 months", 51, 33.3}, {3, "13-36 months", 198, 28.3}, {4, "37+ months", 205, 30.7}})
+				in
+					Source

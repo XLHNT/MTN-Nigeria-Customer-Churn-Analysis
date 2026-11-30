@@ -8,12 +8,14 @@ Why do customers leave, and where should a retention budget go first?
 
 | | |
 |---|---|
-| **Live dashboard** | [View in Power BI (no download)](https://app.powerbi.com/links/8-S8RimuXt?ctid=b61d2979-8126-486f-b13f-5007573345f0&pbi_source=linkShare) · [Download .pbix](https://github.com/XLHNT/MTN-Nigeria-Customer-Churn-Analysis/raw/refs/heads/main/data/visualizations/MTN%20Nigeria%20Customer%20Churn.pbix) |
+| **Power BI** | [`powerbi/Churn Dashboard.pbip`](powerbi/Churn%20Dashboard.pbip) (current, customer-level) · Earlier version, which counted purchase rows as customers: [view online](https://app.powerbi.com/links/8-S8RimuXt?ctid=b61d2979-8126-486f-b13f-5007573345f0&pbi_source=linkShare) · [Download .pbix](https://github.com/XLHNT/MTN-Nigeria-Customer-Churn-Analysis/raw/refs/heads/main/data/visualizations/MTN%20Nigeria%20Customer%20Churn.pbix) |
 | **SQL** | [`data/sql/MTN Churn Analysis.sql`](data/sql/MTN%20Churn%20Analysis.sql) (T-SQL) |
 | **Reproduce every number** | [`analysis/verify_findings.py`](analysis/verify_findings.py) → [output](data/analysis/verified_output.txt) |
 | **Data** | [`data/MTN Nigeria Customer Churn.xlsx`](data/) · [data dictionary](data/data_dictionary.md) |
 
-![Dashboard overview](data/visualizations/dashboard_overview.png)
+![Power BI dashboard](powerbi/dashboard.png)
+
+**Power BI:** open [`powerbi/Churn Dashboard.pbip`](powerbi/Churn%20Dashboard.pbip) in Power BI Desktop and click **Refresh**. The numbers are embedded in the file, so it needs no data download or connection.
 
 ---
 
